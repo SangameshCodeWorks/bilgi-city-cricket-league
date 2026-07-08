@@ -1,0 +1,6 @@
+{
+  "name": "Bilgi City Cricket League",
+  "description": "The official registration and information portal for the Bilgi City Cricket League. Features interactive registration, real-time roster viewing, live tournament countdowns, dark mode, and premium custom branding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

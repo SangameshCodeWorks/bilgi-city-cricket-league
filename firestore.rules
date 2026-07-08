@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Players Collection ──────────────────────────────────────────────────
+    // - Anyone can CREATE a new registration (public form)
+    // - Only authenticated admins can READ, UPDATE, or DELETE
+    match /players/{registrationId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'registrationId', 'playerName', 'dob', 'age', 'mobile',
+          'village', 'playingRole', 'photoURL', 'paymentApp',
+          'transactionId', 'registrationStatus', 'paymentStatus', 'createdAt'
+        ]) &&
+        request.resource.data.registrationStatus == 'Pending' &&
+        request.resource.data.paymentStatus == 'Pending' &&
+        request.resource.data.mobile is string &&
+        request.resource.data.mobile.size() == 10;
+
+      // Only authenticated admins can inspect profiles, verify status, or delete entries
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // ── Mobiles Unique Lookup ───────────────────────────────────────────────
+    // - Anyone can read/get a single mobile entry to check if it already exists
+    // - Anyone can create a mobile lookup entry when registering
+    // - Deny listing (queries) so phone numbers cannot be scraped/harvested
+    // - Only authenticated admins can delete lookup records
+    match /mobiles/{mobile} {
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasAll(['registrationId', 'createdAt']);
+      allow list: if false;
+      allow update, delete: if request.auth != null;
+    }
+
+    // ── Transactions Unique Lookup ──────────────────────────────────────────
+    // - Anyone can read/get a single transaction entry to check if it exists
+    // - Anyone can create a transaction lookup entry when registering
+    // - Deny listing (queries) so transaction IDs cannot be harvested
+    // - Only authenticated admins can delete lookup records
+    match /transactions/{transactionId} {
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasAll(['registrationId', 'createdAt']);
+      allow list: if false;
+      allow update, delete: if request.auth != null;
+    }
+
+    // ── Settings Collection ─────────────────────────────────────────────────
+    // Counter document is readable and writable by anyone for atomic ID generation
+    match /settings/{document} {
+      allow read, write: if request.auth != null || document == 'counter';
+    }
+
+    // ── Admins Collection ───────────────────────────────────────────────────
+    match /admins/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Default: Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

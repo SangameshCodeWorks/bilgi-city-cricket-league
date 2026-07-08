@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Player Photos ───────────────────────────────────────────────────────
+    // Anyone can upload during registration (write = true)
+    // Only authenticated admins can read uploaded files
+    match /player-photos/{fileName} {
+      allow write: if
+        request.resource.size < 5 * 1024 * 1024 &&  // Max 5MB
+        request.resource.contentType.matches('image/.*');
+      allow read: if request.auth != null;
+    }
+
+    // ── Identity Proofs (Aadhaar) ───────────────────────────────────────────
+    match /identity-proofs/{fileName} {
+      allow write: if
+        request.resource.size < 5 * 1024 * 1024 &&  // Max 5MB
+        (request.resource.contentType.matches('image/.*') ||
+         request.resource.contentType == 'application/pdf');
+      allow read: if request.auth != null;
+    }
+
+    // ── Payment Screenshots ─────────────────────────────────────────────────
+    match /payment-screenshots/{fileName} {
+      allow write: if
+        request.resource.size < 5 * 1024 * 1024 &&  // Max 5MB
+        request.resource.contentType.matches('image/.*');
+      allow read: if request.auth != null;
+    }
+
+    // Default: deny all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

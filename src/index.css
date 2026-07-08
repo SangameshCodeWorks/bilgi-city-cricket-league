@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-display: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-gold-50: #fffdf0;
+  --color-gold-100: #fef7c3;
+  --color-gold-200: #fded86;
+  --color-gold-300: #fcdd4d;
+  --color-gold-400: #f9c71e;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b08d25;
+  --color-gold-700: #88691b;
+  --color-gold-800: #604814;
+  --color-gold-900: #423211;
+
+  --color-saffron-50: #ffebe6;
+  --color-saffron-100: #ffd1cc;
+  --color-saffron-200: #ffa199;
+  --color-saffron-300: #ff6c66;
+  --color-saffron-400: #ff3c33;
+  --color-saffron-500: #e61a0f;
+  --color-saffron-600: #b30c00;
+}
+
+@layer utilities {
+  /* Premium animations & visual aesthetics */
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #FFE259 0%, #FFA751 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .luxury-glow {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+  }
+
+  .glassmorphism {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glassmorphism-light {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Base modifications for beautiful sleek scrollbars and transitions */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(212, 175, 55, 0.3);
+  border-radius: 9px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(212, 175, 55, 0.5);
+}
+
+html, body {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
